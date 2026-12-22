@@ -2,1372 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucky Meena — IT Specialist · Builder · Creator</title>
-<meta name="description" content="Lucky Meena — IT Specialist, MERN Stack Developer, and Content Creator based in Vancouver, BC.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #111111;
-  --bg-card: #161616;
-  --text-primary: #f0ece2;
-  --text-secondary: #8a8680;
-  --accent: #e85d26;
-  --accent-glow: #ff7b3a;
-  --accent-subtle: rgba(232, 93, 38, 0.08);
-  --gold: #c9a96e;
-  --font-display: 'Playfair Display', serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-  --border-color: rgba(240, 236, 226, 0.06);
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-body);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  overflow-x: hidden;
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.5;
-}
-
-::selection { background: var(--accent); color: var(--bg-primary); }
-a { color: inherit; text-decoration: none; }
-
-/* CURSOR GLOW */
-.cursor-glow {
-  position: fixed;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(232,93,38,0.06) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s;
-}
-
-/* NAV */
-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  padding: 20px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(10,10,10,0.6);
-  border-bottom: 1px solid var(--border-color);
-  transition: transform 0.4s ease;
-}
-
-.nav-logo {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-}
-
-.nav-logo span { color: var(--accent); }
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  transition: color 0.3s;
-  position: relative;
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--accent);
-  transition: width 0.3s;
-}
-
-.nav-links a:hover { color: var(--text-primary); }
-.nav-links a:hover::after { width: 100%; }
-
-.nav-cta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  background: var(--accent);
-  color: var(--bg-primary);
-  padding: 10px 24px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-weight: 700;
-  display: inline-block;
-}
-
-.nav-cta:hover {
-  background: var(--accent-glow);
-  box-shadow: 0 0 30px rgba(232,93,38,0.3);
-}
-
-.nav-toggle {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.nav-toggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--text-primary);
-  transition: all 0.3s;
-}
-
-/* HERO */
-.hero {
-  min-height: 100vh;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  filter: brightness(0.45) contrast(1.1) saturate(0.9);
-}
-
-.hero-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(10,10,10,0.3) 0%,
-    rgba(10,10,10,0.1) 30%,
-    rgba(10,10,10,0.5) 60%,
-    rgba(10,10,10,0.95) 90%,
-    var(--bg-primary) 100%
-  );
-  z-index: 1;
-}
-
-.hero-accent-line {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(to right, transparent, var(--accent), transparent);
-  z-index: 2;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 60px;
-  width: 100%;
-}
-
-.hero-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 24px;
-  opacity: 0;
-  animation: slideUp 0.8s 0.2s forwards;
-}
-
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 8vw, 7.5rem);
-  font-weight: 900;
-  line-height: 0.95;
-  margin-bottom: 24px;
-  opacity: 0;
-  animation: slideUp 0.8s 0.4s forwards;
-}
-
-.hero-title .line { display: block; }
-.hero-title .outline {
-  -webkit-text-stroke: 1.5px var(--text-primary);
-  color: transparent;
-}
-
-.hero-title .accent { color: var(--accent); }
-
-.hero-subtitle {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  max-width: 520px;
-  line-height: 1.7;
-  margin-bottom: 40px;
-  opacity: 0;
-  animation: slideUp 0.8s 0.6s forwards;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  opacity: 0;
-  animation: slideUp 0.8s 0.8s forwards;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 36px;
-  background: var(--accent);
-  color: var(--bg-primary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.btn-primary:hover {
-  background: var(--accent-glow);
-  box-shadow: 0 8px 40px rgba(232,93,38,0.3);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 36px;
-  background: transparent;
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  border: 1px solid rgba(240,236,226,0.3);
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 40px;
-  right: 60px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  opacity: 0;
-  animation: slideUp 0.8s 1s forwards;
-  z-index: 2;
-}
-
-.scroll-line {
-  width: 40px;
-  height: 1px;
-  background: var(--accent);
-  animation: pulse-line 2s ease-in-out infinite;
-}
-
-@keyframes pulse-line {
-  0%, 100% { width: 40px; opacity: 1; }
-  50% { width: 60px; opacity: 0.5; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* STATS BAR */
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.stat-item {
-  padding: 48px 40px;
-  border-right: 1px solid var(--border-color);
-  text-align: center;
-  transition: background 0.3s;
-}
-
-.stat-item:last-child { border-right: none; }
-.stat-item:hover { background: var(--accent-subtle); }
-
-.stat-number {
-  font-family: var(--font-display);
-  font-size: 2.8rem;
-  font-weight: 900;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-/* SECTION COMMONS */
-.section {
-  padding: 120px 60px;
-  position: relative;
-}
-
-.section-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 900;
-  margin-bottom: 24px;
-  line-height: 1.1;
-}
-
-.section-desc {
-  font-size: 1.05rem;
-  color: var(--text-secondary);
-  max-width: 560px;
-  line-height: 1.7;
-  margin-bottom: 60px;
-}
-
-/* REVEAL */
-.reveal {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ABOUT */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.about-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 3/4;
-}
-
-.about-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(20%) contrast(1.05);
-  transition: all 0.6s;
-}
-
-.about-image:hover img {
-  filter: grayscale(0%) contrast(1.1);
-  transform: scale(1.03);
-}
-
-.about-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--accent);
-  transform: translate(12px, 12px);
-  pointer-events: none;
-}
-
-.about-text h3 {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  margin-bottom: 20px;
-  line-height: 1.3;
-}
-
-.about-text p {
-  color: var(--text-secondary);
-  line-height: 1.8;
-  margin-bottom: 16px;
-  font-size: 0.95rem;
-}
-
-.about-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.about-tags span {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  padding: 8px 16px;
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  transition: all 0.3s;
-}
-
-.about-tags span:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-subtle);
-}
-
-/* EXPERIENCE */
-.exp-timeline {
-  position: relative;
-  padding-left: 40px;
-}
-
-.exp-timeline::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, var(--accent), var(--border-color));
-}
-
-.exp-item {
-  position: relative;
-  padding: 0 0 64px 40px;
-}
-
-.exp-item::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 20px rgba(232,93,38,0.4);
-}
-
-.exp-date {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  color: var(--accent);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-}
-
-.exp-role {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.exp-company {
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-  font-size: 0.95rem;
-}
-
-.exp-desc {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  font-size: 0.9rem;
-  max-width: 600px;
-}
-
-/* SETUP */
-.setup-section { position: relative; overflow: hidden; }
-
-.setup-image-wrapper {
-  position: relative;
-  width: 100%;
-  height: 500px;
-  overflow: hidden;
-}
-
-.setup-image-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.7) saturate(1.2);
-}
-
-.setup-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(10,10,10,0.9) 30%, transparent 70%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 60px;
-}
-
-.setup-overlay h3 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 900;
-  margin-bottom: 16px;
-}
-
-.setup-overlay p {
-  color: var(--text-secondary);
-  max-width: 420px;
-  line-height: 1.7;
-  font-size: 0.95rem;
-}
-
-/* PROJECTS */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-}
-
-.project-card {
-  background: var(--bg-card);
-  padding: 48px;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s;
-  border: 1px solid var(--border-color);
-}
-
-.project-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s;
-}
-
-.project-card:hover::before { transform: scaleX(1); }
-.project-card:hover { background: #1a1a1a; transform: translateY(-4px); }
-
-.project-icon { font-size: 2rem; margin-bottom: 20px; }
-
-.project-title {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.project-desc {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  font-size: 0.9rem;
-  margin-bottom: 24px;
-}
-
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.project-tech span {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border: 1px solid rgba(232,93,38,0.3);
-  color: var(--accent);
-}
-
-.project-link {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: gap 0.3s;
-}
-
-.project-link:hover { gap: 14px; }
-
-/* SKILLS */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-}
-
-.skill-category {
-  background: var(--bg-card);
-  padding: 40px;
-  border: 1px solid var(--border-color);
-  transition: all 0.3s;
-}
-
-.skill-category:hover { border-color: rgba(232,93,38,0.2); }
-
-.skill-category h4 {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-  color: var(--accent);
-}
-
-.skill-list { list-style: none; }
-
-.skill-list li {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border-color);
-  transition: color 0.3s;
-}
-
-.skill-list li:last-child { border-bottom: none; }
-.skill-list li:hover { color: var(--text-primary); }
-
-/* GALLERY MARQUEE */
-.gallery-section {
-  padding: 80px 0;
-  overflow: hidden;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.gallery-section .section-tag,
-.gallery-section .section-title {
-  padding-left: 60px;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 20px;
-  animation: marquee 35s linear infinite;
-  width: max-content;
-  margin-top: 48px;
-}
-
-.marquee-track:hover { animation-play-state: paused; }
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-item {
-  flex-shrink: 0;
-  width: 320px;
-  height: 420px;
-  overflow: hidden;
-  position: relative;
-}
-
-.marquee-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(30%);
-  transition: all 0.6s;
-}
-
-.marquee-item:hover img {
-  filter: grayscale(0%);
-  transform: scale(1.08);
-}
-
-.marquee-item-label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 20px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.8));
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  transform: translateY(100%);
-  transition: transform 0.4s;
-}
-
-.marquee-item:hover .marquee-item-label { transform: translateY(0); }
-
-/* SOCIAL */
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.social-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  padding: 40px;
-  text-align: center;
-  transition: all 0.4s;
-  position: relative;
-  overflow: hidden;
-}
-
-.social-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(232,93,38,0.05), transparent);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.social-card:hover::after { opacity: 1; }
-.social-card:hover { transform: translateY(-6px); border-color: rgba(232,93,38,0.3); }
-
-.social-icon { font-size: 2.5rem; margin-bottom: 16px; }
-
-.social-name {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.social-handle {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--accent);
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-
-.social-desc {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
-/* CERTS */
-.cert-row {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.cert-badge {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 28px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  transition: all 0.3s;
-}
-
-.cert-badge:hover { border-color: var(--gold); }
-
-.cert-badge-icon {
-  width: 44px;
-  height: 44px;
-  background: rgba(201,169,110,0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-}
-
-.cert-badge-text h5 {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-.cert-badge-text span {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: var(--text-secondary);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* TEXT MARQUEE */
-.text-marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  padding: 20px 0;
-}
-
-.text-marquee-inner {
-  display: flex;
-  gap: 60px;
-  animation: textMarquee 20s linear infinite;
-  width: max-content;
-}
-
-@keyframes textMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.text-marquee-inner span {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 3rem);
-  font-weight: 900;
-  white-space: nowrap;
-  color: rgba(240,236,226,0.08);
-  text-transform: uppercase;
-  letter-spacing: 4px;
-}
-
-.text-marquee-inner span.filled { color: var(--accent); opacity: 0.15; }
-
-/* CONTACT */
-.contact {
-  padding: 120px 60px;
-  text-align: center;
-  position: relative;
-}
-
-.contact-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(232,93,38,0.06), transparent 60%);
-  border-radius: 50%;
-  filter: blur(60px);
-}
-
-.contact .section-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
-
-.contact-subtitle {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  max-width: 480px;
-  margin: 0 auto 48px;
-  line-height: 1.7;
-}
-
-.contact-links {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-top: 32px;
-}
-
-.contact-link {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  padding: 12px 24px;
-  border: 1px solid var(--border-color);
-  transition: all 0.3s;
-}
-
-.contact-link:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-subtle);
-}
-
-/* FOOTER */
-footer {
-  padding: 32px 60px;
-  border-top: 1px solid var(--border-color);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-footer span {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 2px;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-}
-
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .skills-grid { grid-template-columns: 1fr 1fr; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .social-grid { grid-template-columns: 1fr 1fr; }
-  .section { padding: 80px 32px; }
-  .hero-content { padding: 60px 32px; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-  .stat-item:nth-child(2) { border-right: none; }
-}
-
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-cta { display: none; }
-  .nav-toggle { display: flex; }
-  .nav-links.open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    padding: 24px 40px;
-    gap: 20px;
-    border-bottom: 1px solid var(--border-color);
-  }
-  .stats-bar { grid-template-columns: 1fr 1fr; }
-  .skills-grid { grid-template-columns: 1fr; }
-  .social-grid { grid-template-columns: 1fr; }
-  .cert-row { flex-direction: column; }
-  footer { flex-direction: column; gap: 12px; text-align: center; }
-  nav { padding: 16px 24px; }
-  .hero-content { padding: 40px 24px; }
-  .section { padding: 60px 24px; }
-  .contact { padding: 80px 24px; }
-  .gallery-section .section-tag,
-  .gallery-section .section-title { padding-left: 24px; }
-  .marquee-item { width: 260px; height: 340px; }
-  .setup-image-wrapper { height: 400px; }
-  .setup-overlay { padding: 32px; }
-  .hero-scroll { display: none; }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Meena, Technical Analyst and developer in Vancouver</title>
+<meta name="description" content="Lucky Meena is a Technical Analyst 2 at Bird Construction in Vancouver, BC. He also builds web apps like ObjectHunt and makes gaming videos as Lucky Hacks.">
+<meta name="theme-color" content="#1F4BFF">
+<meta property="og:title" content="Lucky Meena">
+<meta property="og:description" content="Technical Analyst 2 at Bird Construction, full-stack developer and gaming creator in Vancouver, BC.">
+<meta property="og:image" content="https://www.luckymeena.com/images/profile.jpg">
+<meta property="og:url" content="https://www.luckymeena.com/">
+<link rel="canonical" href="https://www.luckymeena.com/">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-role="analyst">
+<a class="skip" href="#experience">Skip to experience</a>
 
-<div class="cursor-glow" id="cursorGlow"></div>
+<header class="top">
+  <a class="wordmark" href="#home">Lucky Meena</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Lucky<span>.</span></div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#creator">Creator</a></li>
+<main>
+<section class="hero" id="home">
+  <div class="wipe" aria-hidden="true"></div>
+  <h1 aria-label="Lucky Meena"><span data-flex>Lucky</span> <span data-flex>Meena</span></h1>
+  <div class="stage"><img src="images/cut/analyst.webp" alt="Lucky Meena" width="1263" height="1073"><button class="boom" data-boom>Shatter my photo</button></div>
+  <canvas class="shards" aria-hidden="true"></canvas>
+
+  <div class="intro" aria-live="polite">
+    <p class="intro-role">Technical Analyst 2 at Bird Construction</p>
+    <p class="intro-text">I keep offices and job sites across BC running, from Tier 2 support to the Starlink and Cradlepoint links that put remote sites online.</p>
+    <div class="actions">
+      <a class="btn" data-cta href="#experience">See my experience</a>
+      <a class="btn btn-line" href="mailto:luckymeenasatwara@gmail.com">Email me</a>
+    </div>
+  </div>
+
+  <div class="select" role="group" aria-label="Choose which side of Lucky to see">
+    <button data-pick="analyst" aria-pressed="true"><kbd>1</kbd><span><b>Analyst</b><small>Enterprise IT</small></span></button>
+    <button data-pick="developer" aria-pressed="false"><kbd>2</kbd><span><b>Developer</b><small>Web apps</small></span></button>
+    <button data-pick="creator" aria-pressed="false"><kbd>3</kbd><span><b>Creator</b><small>Gaming videos</small></span></button>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <h2>Experience</h2>
+  <article class="now">
+    <div>
+      <p class="when">September 2026 to now</p>
+      <h3>Technical Analyst 2</h3>
+      <p class="where">Bird Construction, Vancouver, BC</p>
+    </div>
+    <ul>
+      <li>Tier 2 support for the BC region, in the office and on job sites</li>
+      <li>Remote site connectivity with Starlink and Cradlepoint</li>
+      <li>Escalation point for the help desk</li>
+      <li>IT asset and inventory management</li>
+    </ul>
+  </article>
+
+  <ol class="past">
+    <li>
+      <p class="when"></p>
+      <div><h3>IT Analyst</h3><p class="where">CityWest, Campbell River</p></div>
+    </li>
+    <li>
+      <p class="when">2025 to 2026</p>
+      <div><h3>IT Specialist</h3><p class="where">Business Development Bank of Canada, Vancouver</p>
+      <p>Deskside, remote and onsite support for more than 300 people at a federal Crown corporation. Ran Entra ID, Intune, Active Directory and Exchange Online, worked on MFA and Conditional Access rollouts, and resolved over 90% of tickets within SLA.</p></div>
+    </li>
+    <li>
+      <p class="when">2023</p>
+      <div><h3>IT Support Technician, Xstore deployment</h3><p class="where">Aritzia, contract, Vancouver</p>
+      <p>Helped roll out Oracle Xstore point of sale to more than 50 stores. Imaged and checked over 150 Windows machines and fixed problems live during cutover.</p></div>
+    </li>
+    <li>
+      <p class="when">2022 to 2023</p>
+      <div><h3>Deployment Specialist</h3><p class="where">Acciona, contract, Vancouver</p>
+      <p>Deployed Windows Server updates to more than 200 endpoints with over 99.5% uptime.</p></div>
+    </li>
+    <li>
+      <p class="when">2021 to 2023</p>
+      <div><h3>IT Support Specialist</h3><p class="where">Hillcrest Computer Services, Abbotsford</p>
+      <p>L1 and L2 support for more than 40 retail and corporate clients. Managed Intune, Azure AD and SCCM, and automated onboarding with PowerShell, which cut manual errors by 30%.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="hunt" id="projects">
+  <div class="hunt-copy">
+    <h2>I built a game called ObjectHunt</h2>
+    <p>It's a real-time multiplayer photo scavenger hunt that runs in the browser. It has reached more than 100,000 monthly users.</p>
+    <p class="stack">React, Node.js, Express, MongoDB and Socket.io</p>
+    <a class="btn" href="https://objecthunt.com" target="_blank" rel="noopener">Play ObjectHunt</a>
+  </div>
+  <div class="hunt-game">
+    <div class="hunt-bar">
+      <p class="hunt-goal" aria-live="polite">Five things are hiding in my setup.</p>
+      <p class="hunt-time" aria-hidden="true">0.0s</p>
+    </div>
+    <div class="hunt-photo">
+      <img src="images/setup.jpg" alt="Lucky's gaming desk: a monitor, a lit PC, a gaming chair with a wolf on it, and a sign that says fearlessly be yourself" width="800" height="745">
+      <div class="hunt-start"><button class="btn" data-start>Start the hunt</button></div>
+    </div>
+    <button class="hunt-skip" data-skip hidden>Show me this one</button>
+  </div>
+</section>
+
+<section class="sec builds">
+  <h2>More things I've built</h2>
+  <div class="build-row">
+    <article>
+      <h3>Shift scheduling for Vancouver General Hospital</h3>
+      <p>A platform that assigns technician shifts automatically, with fewer scheduling conflicts and better shift coverage.</p>
+      <p class="stack">React, Node.js, AI and REST APIs</p>
+    </article>
+    <article>
+      <h3>PowerShell automation suite</h3>
+      <p>Scripts for onboarding, provisioning and reporting, used across more than 40 client environments.</p>
+      <p class="stack">PowerShell, Azure AD, Intune and SCCM</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec skills" id="skills">
+  <h2>Skills loadout</h2>
+  <dl>
+    <div><dt>Identity</dt><dd>Entra ID, Active Directory, MFA, Conditional Access</dd></div>
+    <div><dt>Devices</dt><dd>Intune, SCCM, Windows 10 and 11, Windows Server, imaging</dd></div>
+    <div><dt>Cloud</dt><dd>Microsoft 365, Exchange Online, Teams, SharePoint, Azure</dd></div>
+    <div><dt>Networks</dt><dd>Starlink, Cradlepoint, VPN, DNS, DHCP, LAN and WAN</dd></div>
+    <div><dt>Service</dt><dd>ServiceNow, ITIL practices, asset management, PowerShell</dd></div>
+    <div><dt>Code</dt><dd>JavaScript, React, Node.js, Express, MongoDB, MySQL, Git</dd></div>
+  </dl>
+</section>
+
+<section class="sec certs" id="certifications">
+  <h2>Certifications</h2>
+  <ul class="slots">
+    <li class="wide c-cobalt"><b>CCNA</b><span>Cisco Certified Network Associate</span></li>
+    <li class="c-yellow"><b>A+</b><span>CompTIA A+</span></li>
+    <li class="c-ink"><b>N+</b><span>CompTIA Network+</span></li>
+    <li><b>365</b><span>Microsoft 365 Certified: Modern Desktop Administrator</span></li>
+    <li class="c-mint"><b>AZ-900</b><span>Microsoft Azure Fundamentals</span></li>
+    <li class="c-yellow"><b>Jamf</b><span>Jamf Certified</span></li>
+    <li class="c-ink"><b>Ninja</b><span>NinjaOne Automation Specialist</span></li>
   </ul>
-  <a href="mailto:luckymeenasatwara@gmail.com" class="nav-cta">Get in Touch</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <img src="images/hero.jpg" alt="Lucky Meena" />
-  </div>
-  <div class="hero-gradient"></div>
-  <div class="hero-accent-line"></div>
-  <div class="hero-content">
-    <div class="hero-tag">IT Specialist &middot; MERN Developer &middot; Content Creator</div>
-    <h1 class="hero-title">
-      <span class="line">Lucky</span>
-      <span class="line outline">Meena<span class="accent">.</span></span>
-    </h1>
-    <p class="hero-subtitle">
-      Enterprise IT by day, building products by night. I fix systems, ship code, create content, and chase the next big idea &mdash; because doing just one thing was never the plan.
-    </p>
-    <div class="hero-actions">
-      <a href="mailto:luckymeenasatwara@gmail.com" class="btn-primary">Let's Talk &rarr;</a>
-      <a href="#projects" class="btn-outline">View Work</a>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    Scroll to explore
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat-item reveal"><div class="stat-number">4+</div><div class="stat-label">Years in IT</div></div>
-  <div class="stat-item reveal"><div class="stat-number">100K+</div><div class="stat-label">Monthly Users</div></div>
-  <div class="stat-item reveal"><div class="stat-number">300+</div><div class="stat-label">Users Supported</div></div>
-  <div class="stat-item reveal"><div class="stat-number">5</div><div class="stat-label">Certifications</div></div>
-</div>
-
-<!-- TEXT MARQUEE -->
-<div class="text-marquee">
-  <div class="text-marquee-inner">
-    <span>IT Specialist</span><span class="filled">&middot;</span>
-    <span>MERN Stack</span><span class="filled">&middot;</span>
-    <span>Content Creator</span><span class="filled">&middot;</span>
-    <span>Entrepreneur</span><span class="filled">&middot;</span>
-    <span>Critical Thinker</span><span class="filled">&middot;</span>
-    <span>IT Specialist</span><span class="filled">&middot;</span>
-    <span>MERN Stack</span><span class="filled">&middot;</span>
-    <span>Content Creator</span><span class="filled">&middot;</span>
-    <span>Entrepreneur</span><span class="filled">&middot;</span>
-    <span>Critical Thinker</span><span class="filled">&middot;</span>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="section-tag reveal">About Me</div>
-  <div class="about-grid">
-    <div class="about-image reveal">
-      <img src="images/cool2.jpg" alt="Lucky Meena portrait" />
-    </div>
-    <div class="about-text reveal">
-      <h3>I've tried everything &mdash; and that's exactly the point.</h3>
-      <p>I'm Lucky Meena, an IT Specialist based in Vancouver, BC. I've worked across government, finance, and retail &mdash; from securing federal systems at BDC to deploying Oracle Xstore POS across 50+ Aritzia locations. I hold a B.A. in Psychology from Capilano University, because understanding people is just as important as understanding systems.</p>
-      <p>But I don't stop at the job description. I'm a MERN stack developer who's built revenue-generating products, a content creator streaming on YouTube and creating Instagram reels, and someone who deeply believes in critical thinking and the entrepreneurial mindset. Whether it's automating IT workflows with PowerShell or launching ObjectHunt.com to 100K+ users &mdash; I build things from zero.</p>
-      <p>My sign on the wall says it best: <em>"Fearlessly Be Yourself."</em></p>
-      <div class="about-tags">
-        <span>IT Specialist</span><span>MERN Stack</span><span>Content Creator</span>
-        <span>Entrepreneur</span><span>Psychology Grad</span><span>Streamer</span>
-      </div>
+  <div class="degree">
+    <img src="images/grad.jpg" alt="Lucky in a graduation gown holding up his degree outside Capilano University" width="800" height="1066" loading="lazy">
+    <div>
+      <h3>Bachelor of Arts, Psychology</h3>
+      <p class="where">Capilano University</p>
+      <p>Understanding people matters as much as understanding systems. Most support calls are a bit of both.</p>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="section" id="experience" style="background: var(--bg-secondary);">
-  <div class="section-tag reveal">Experience</div>
-  <div class="section-title reveal">Where I've Been</div>
-  <div class="section-desc reveal">4+ years of enterprise IT across government, financial, and retail sectors &mdash; with a builder's mindset at every stop.</div>
-  <div class="exp-timeline">
-    <div class="exp-item reveal">
-      <div class="exp-date">Nov 2025 &mdash; Present</div>
-      <div class="exp-role">IT Specialist</div>
-      <div class="exp-company">BDC &mdash; Business Development Bank of Canada &middot; Vancouver, BC</div>
-      <div class="exp-desc">Providing deskside, remote &amp; onsite IT support for 300+ users in a federal Crown corporation. Administering Entra ID, Intune MDM/MAM, Active Directory, and Exchange Online. Leading MFA rollouts, Conditional Access policies, and secure workstation deployments. 90%+ SLA resolution rate.</div>
+<section class="creator">
+  <div class="creator-copy">
+    <h2>After work, I'm Lucky Hacks</h2>
+    <p>Gameplay videos and streams on YouTube, reels on Instagram.</p>
+    <div class="actions">
+      <a class="btn" href="https://www.youtube.com/@LuckyHacks4" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn btn-line" href="https://www.instagram.com/luckyhacks04" target="_blank" rel="noopener">Follow on Instagram</a>
     </div>
-    <div class="exp-item reveal">
-      <div class="exp-date">Jan 2022 &mdash; Nov 2025</div>
-      <div class="exp-role">IT Support Specialist</div>
-      <div class="exp-company">Hillcrest Computer Services &middot; Abbotsford, BC</div>
-      <div class="exp-desc">Delivered L1/L2 enterprise support for 40+ retail and corporate clients. Administered Intune, Azure AD, SCCM deployments and patching. Automated onboarding and provisioning with PowerShell &mdash; reducing manual errors by 30%.</div>
-    </div>
-    <div class="exp-item reveal">
-      <div class="exp-date">Feb 2023 &mdash; Aug 2023</div>
-      <div class="exp-role">IT Support Technician &mdash; Xstore Deployment</div>
-      <div class="exp-company">Aritzia (Contract) &middot; Vancouver, BC</div>
-      <div class="exp-desc">Supported national rollout of Oracle Xstore POS across 50+ retail locations. Imaged and validated 150+ Windows endpoints; resolved live cutover issues during deployment.</div>
-    </div>
-    <div class="exp-item reveal">
-      <div class="exp-date">Sep 2022 &mdash; Jan 2023</div>
-      <div class="exp-role">Deployment Specialist</div>
-      <div class="exp-company">Acciona (Contract) &middot; Vancouver, BC</div>
-      <div class="exp-desc">Deployed Windows Server updates across 200+ endpoints at &gt;99.5% uptime. Resolved 30+ configuration issues across rollout schedules.</div>
-    </div>
+  </div>
+  <div class="creator-pics">
+    <img src="images/cool1.jpg" alt="Lucky by the water in sunglasses and a navy sweater" width="800" height="600" loading="lazy">
+    <img src="images/lexus.jpg" alt="Lucky standing beside his Lexus with mountains behind him" width="468" height="366" loading="lazy">
   </div>
 </section>
 
-<!-- GAMING SETUP -->
-<section class="setup-section">
-  <div class="setup-image-wrapper">
-    <img src="images/setup.jpg" alt="Lucky's gaming and streaming setup" />
-    <div class="setup-overlay">
-      <div class="section-tag">The Command Center</div>
-      <h3>Where Code Meets<br>Content</h3>
-      <p>Dual-monitor battlestation, custom RGB PC build, streaming mic, and a Naruto figure standing guard. This is where the magic happens &mdash; from late-night coding sessions to live streams on YouTube.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <div class="section-tag reveal">Projects</div>
-  <div class="section-title reveal">Things I've Built</div>
-  <div class="section-desc reveal">From AI tools for hospitals to multiplayer games generating real revenue.</div>
-  <div class="projects-grid">
-    <div class="project-card reveal">
-      <div class="project-icon">&#127919;</div>
-      <div class="project-title">ObjectHunt.com</div>
-      <div class="project-desc">Real-time multiplayer photo scavenger hunt game built on the MERN stack. Generating revenue with 100K+ monthly active users. No download required &mdash; play directly in the browser.</div>
-      <div class="project-tech"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Socket.io</span><span>Express</span></div>
-      <a href="https://objecthunt.com" class="project-link" target="_blank">Visit Site &rarr;</a>
-    </div>
-    <div class="project-card reveal">
-      <div class="project-icon">&#127973;</div>
-      <div class="project-title">AI Scheduling Tool (VGH)</div>
-      <div class="project-desc">Shift-allocation platform built for Vancouver General Hospital to automate technician scheduling. Reduced manual scheduling conflicts and improved shift coverage efficiency.</div>
-      <div class="project-tech"><span>React</span><span>Node.js</span><span>AI/ML</span><span>REST APIs</span></div>
-      <span class="project-link">Enterprise Project</span>
-    </div>
-    <div class="project-card reveal">
-      <div class="project-icon">&#9889;</div>
-      <div class="project-title">PowerShell Automation Suite</div>
-      <div class="project-desc">Custom automation scripts for onboarding, provisioning, and reporting across enterprise environments. Reduced manual errors by 30% and streamlined IT workflows for 40+ clients.</div>
-      <div class="project-tech"><span>PowerShell</span><span>Azure AD</span><span>Intune</span><span>SCCM</span></div>
-      <span class="project-link">Internal Tooling</span>
-    </div>
-    <div class="project-card reveal">
-      <div class="project-icon">&#127918;</div>
-      <div class="project-title">Content &amp; Streaming</div>
-      <div class="project-desc">YouTube streams, Instagram reels, and tech content across platforms. Building an audience around IT, coding, and lifestyle &mdash; always keeping it real.</div>
-      <div class="project-tech"><span>YouTube</span><span>Instagram</span><span>OBS</span><span>Video Editing</span></div>
-      <a href="https://www.youtube.com/@LuckyHacks4" class="project-link" target="_blank">Watch &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section" id="skills" style="background: var(--bg-secondary);">
-  <div class="section-tag reveal">Skills &amp; Tools</div>
-  <div class="section-title reveal">Tech Arsenal</div>
-  <div class="section-desc reveal">Enterprise IT meets full-stack development.</div>
-  <div class="skills-grid">
-    <div class="skill-category reveal">
-      <h4>Identity &amp; Access</h4>
-      <ul class="skill-list"><li>Entra ID (Azure AD)</li><li>Active Directory</li><li>Intune MDM/MAM</li><li>MFA &amp; Conditional Access</li></ul>
-    </div>
-    <div class="skill-category reveal">
-      <h4>Endpoint &amp; Systems</h4>
-      <ul class="skill-list"><li>Windows 10/11 &amp; Server</li><li>SCCM / MECM</li><li>Imaging &amp; Hardware Refresh</li><li>ServiceNow &amp; ITIL</li></ul>
-    </div>
-    <div class="skill-category reveal">
-      <h4>Cloud &amp; M365</h4>
-      <ul class="skill-list"><li>Exchange Online</li><li>Teams, Outlook, SharePoint</li><li>OneDrive &amp; Azure</li><li>PowerShell Automation</li></ul>
-    </div>
-    <div class="skill-category reveal">
-      <h4>Networking</h4>
-      <ul class="skill-list"><li>VPN &amp; TCP/IP</li><li>DNS &amp; DHCP</li><li>LAN/WAN Troubleshooting</li><li>Network Security</li></ul>
-    </div>
-    <div class="skill-category reveal">
-      <h4>Full-Stack Development</h4>
-      <ul class="skill-list"><li>JavaScript &amp; React</li><li>Node.js &amp; Express</li><li>MongoDB &amp; MySQL</li><li>REST APIs &amp; Git</li></ul>
-    </div>
-    <div class="skill-category reveal">
-      <h4>Content &amp; Media</h4>
-      <ul class="skill-list"><li>YouTube Streaming</li><li>Instagram Reels</li><li>Video Editing &amp; OBS</li><li>Community Building</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section class="section">
-  <div class="section-tag reveal">Certifications &amp; Education</div>
-  <div class="section-title reveal">Credentials</div>
-  <div class="section-desc reveal">Industry-recognized certs paired with a unique educational background.</div>
-  <div class="cert-row reveal">
-    <div class="cert-badge"><div class="cert-badge-icon">&#128737;</div><div class="cert-badge-text"><h5>CompTIA A+</h5><span>CompTIA</span></div></div>
-    <div class="cert-badge"><div class="cert-badge-icon">&#127760;</div><div class="cert-badge-text"><h5>CompTIA Network+</h5><span>CompTIA</span></div></div>
-    <div class="cert-badge"><div class="cert-badge-icon">&#128187;</div><div class="cert-badge-text"><h5>Microsoft 365 Certified</h5><span>Modern Desktop Administrator</span></div></div>
-    <div class="cert-badge"><div class="cert-badge-icon">&#127891;</div><div class="cert-badge-text"><h5>B.A. Psychology</h5><span>Capilano University &middot; 2019&ndash;2023</span></div></div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="gallery-section">
-  <div class="section-tag">Gallery</div>
-  <div class="section-title">Life in Motion</div>
-  <div class="marquee-track">
-    <div class="marquee-item"><img src="images/profile.jpg" alt="Lucky portrait" /><div class="marquee-item-label">The Profile</div></div>
-    <div class="marquee-item"><img src="images/cool1.jpg" alt="Lucky casual" /><div class="marquee-item-label">Jordans &amp; Chill</div></div>
-    <div class="marquee-item"><img src="images/cool2.jpg" alt="Lucky waterfront" /><div class="marquee-item-label">Waterfront Vibes</div></div>
-    <div class="marquee-item"><img src="images/lexus.jpg" alt="Lucky with Lexus" /><div class="marquee-item-label">The Lexus</div></div>
-    <div class="marquee-item"><img src="images/grad.jpg" alt="Lucky graduation" /><div class="marquee-item-label">Capilano Grad</div></div>
-    <div class="marquee-item"><img src="images/setup.jpg" alt="Gaming setup" /><div class="marquee-item-label">The Battlestation</div></div>
-    <div class="marquee-item"><img src="images/hero.jpg" alt="Lucky headshot" /><div class="marquee-item-label">The Headshot</div></div>
-    <!-- Duplicate for seamless loop -->
-    <div class="marquee-item"><img src="images/profile.jpg" alt="Lucky portrait" /><div class="marquee-item-label">The Profile</div></div>
-    <div class="marquee-item"><img src="images/cool1.jpg" alt="Lucky casual" /><div class="marquee-item-label">Jordans &amp; Chill</div></div>
-    <div class="marquee-item"><img src="images/cool2.jpg" alt="Lucky waterfront" /><div class="marquee-item-label">Waterfront Vibes</div></div>
-    <div class="marquee-item"><img src="images/lexus.jpg" alt="Lucky with Lexus" /><div class="marquee-item-label">The Lexus</div></div>
-    <div class="marquee-item"><img src="images/grad.jpg" alt="Lucky graduation" /><div class="marquee-item-label">Capilano Grad</div></div>
-    <div class="marquee-item"><img src="images/setup.jpg" alt="Gaming setup" /><div class="marquee-item-label">The Battlestation</div></div>
-    <div class="marquee-item"><img src="images/hero.jpg" alt="Lucky headshot" /><div class="marquee-item-label">The Headshot</div></div>
-  </div>
-</section>
-
-<!-- CONTENT CREATOR -->
-<section class="section" id="creator" style="background: var(--bg-secondary);">
-  <div class="section-tag reveal">Content &amp; Socials</div>
-  <div class="section-title reveal">Creator Mode</div>
-  <div class="section-desc reveal">Streaming, creating, and building community across platforms.</div>
-  <div class="social-grid">
-    <a href="https://www.youtube.com/@LuckyHacks4" target="_blank" class="social-card reveal">
-      <div class="social-icon">&#9654;&#65039;</div>
-      <div class="social-name">YouTube</div>
-      <div class="social-handle">@LuckyHacks4</div>
-      <div class="social-desc">Streaming tech content, gaming sessions, and behind-the-scenes of building products.</div>
-    </a>
-    <a href="https://www.instagram.com/luckyhacks04" target="_blank" class="social-card reveal">
-      <div class="social-icon">&#128247;</div>
-      <div class="social-name">Instagram</div>
-      <div class="social-handle">@luckyhacks04</div>
-      <div class="social-desc">Reels, stories, and snapshots &mdash; tech, travel, fits, and everything in between.</div>
-    </a>
-    <a href="https://www.linkedin.com/in/luckymeena/" target="_blank" class="social-card reveal">
-      <div class="social-icon">&#128188;</div>
-      <div class="social-name">LinkedIn</div>
-      <div class="social-handle">in/luckymeena</div>
-      <div class="social-desc">Professional updates, IT insights, and stories from the field.</div>
-    </a>
-  </div>
-</section>
-
-<!-- TEXT MARQUEE 2 -->
-<div class="text-marquee">
-  <div class="text-marquee-inner" style="animation-direction: reverse;">
-    <span>Build</span><span class="filled">&middot;</span>
-    <span>Deploy</span><span class="filled">&middot;</span>
-    <span>Create</span><span class="filled">&middot;</span>
-    <span>Stream</span><span class="filled">&middot;</span>
-    <span>Automate</span><span class="filled">&middot;</span>
-    <span>Ship</span><span class="filled">&middot;</span>
-    <span>Build</span><span class="filled">&middot;</span>
-    <span>Deploy</span><span class="filled">&middot;</span>
-    <span>Create</span><span class="filled">&middot;</span>
-    <span>Stream</span><span class="filled">&middot;</span>
-    <span>Automate</span><span class="filled">&middot;</span>
-    <span>Ship</span><span class="filled">&middot;</span>
-  </div>
-</div>
-
-<!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="contact-glow"></div>
-  <div class="section-tag reveal">Let's Connect</div>
-  <div class="section-title reveal" style="margin-bottom: 20px;">Got a project?<br>Let's build it.</div>
-  <p class="contact-subtitle reveal">Whether it's IT consulting, a dev project, content collaboration, or just a conversation about what's next &mdash; I'm always open.</p>
-  <a href="mailto:luckymeenasatwara@gmail.com" class="btn-primary reveal" style="margin-bottom: 24px;">luckymeenasatwara@gmail.com</a>
-  <br>
-  <span class="reveal" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 2px;">+1 604-704-4436 &middot; Vancouver, BC</span>
-  <div class="contact-links reveal">
-    <a href="https://www.linkedin.com/in/luckymeena/" target="_blank" class="contact-link">LinkedIn</a>
-    <a href="https://github.com/luckymeena" target="_blank" class="contact-link">GitHub</a>
-    <a href="https://www.youtube.com/@LuckyHacks4" target="_blank" class="contact-link">YouTube</a>
-    <a href="https://www.instagram.com/luckyhacks04" target="_blank" class="contact-link">Instagram</a>
-    <a href="https://objecthunt.com" target="_blank" class="contact-link">ObjectHunt.com</a>
-  </div>
+  <h2 aria-label="Let's talk"><span data-flex>Let's talk</span></h2>
+  <p>IT consulting, a web project or a collaboration. Email is the fastest way to reach me.</p>
+  <a class="mail" href="mailto:luckymeenasatwara@gmail.com">luckymeenasatwara<wbr>@gmail.com</a>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/luckymeena/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/LuckyHacks4" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://www.youtube.com/@LuckyHacks4" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.instagram.com/luckyhacks04" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <p class="foot">© 2026 Lucky Meena, Vancouver, BC</p>
 </section>
-
-<!-- FOOTER -->
-<footer>
-  <span>&copy; 2026 Lucky Meena</span>
-  <span>Built with ambition</span>
-</footer>
-
-<!-- SCRIPTS -->
-<script>
-// Cursor glow
-const glow = document.getElementById('cursorGlow');
-document.addEventListener('mousemove', (e) => {
-  glow.style.left = e.clientX + 'px';
-  glow.style.top = e.clientY + 'px';
-});
-
-// Mobile nav
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-});
-
-// Nav auto-hide
-let lastScroll = 0;
-const nav = document.querySelector('nav');
-window.addEventListener('scroll', () => {
-  const curr = window.scrollY;
-  if (curr > lastScroll && curr > 100) nav.style.transform = 'translateY(-100%)';
-  else nav.style.transform = 'translateY(0)';
-  lastScroll = curr;
-});
-</script>
+</main>
+<script src="js/main.js"></script>
 </body>
 </html>
