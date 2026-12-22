@@ -27,6 +27,8 @@
   };
   const hero = $('.hero'), stage = $('.stage'), still = $('.stage img'), h1 = $('.hero h1');
   let current = 'analyst', view = null, settle = 0;
+  const wall = window.makeWall?.(hero, { calmZone: '.intro' });
+  window.makeWall?.($('#contact'), { calmZone: '.contact > p, .mail, .contact ul' });
   const flexers = [];
 
   function pick(name) {
@@ -48,6 +50,7 @@
     hero.classList.remove('switching'); void hero.offsetWidth; hero.classList.add('switching');
     clearTimeout(settle); settle = setTimeout(() => { hero.classList.remove('switching'); hero.style.backgroundColor = ''; }, calm ? 0 : 780);
     flexers.forEach(f => f.slam && f.slam());
+    if (wall) wall.to(name, from.left + from.width / 2 - hb.left, from.top - hb.top);
     if (view) view.show(name);
   }
   $$('[data-pick]').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick)));

@@ -49,6 +49,11 @@ h3{font-weight:800;font-stretch:110%;font-size:1.4rem;line-height:1.2}
 .hero h1 span{display:block}
 .wipe{position:absolute;inset:0;background:var(--field);display:none}
 .hero.switching .wipe{display:block;animation:wipe .75s cubic-bezier(.6,0,.2,1) both}
+.wall{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero .wall{height:calc(100% - 88px)}
+.walled{position:relative;overflow:hidden}
+.walled>:not(.wall):not(.stage):not(.shards):not(.intro):not(.select):not(h1){position:relative}
+.hero.walled .wipe{display:none}
 @keyframes wipe{from{clip-path:circle(0 at var(--wx,50%) var(--wy,100%))}to{clip-path:circle(150% at var(--wx,50%) var(--wy,100%))}}
 [data-flex] i{font-style:normal;display:inline-block;white-space:pre}
 .boom{position:absolute;z-index:3;right:calc(var(--gut) + 1.5vw);bottom:24px;display:none;font:700 1rem/1.2 "Instrument Sans",sans-serif;color:#fff;background:var(--ink);border:0;padding:14px 18px;cursor:pointer;
@@ -166,7 +171,8 @@ h3{font-weight:800;font-stretch:110%;font-size:1.4rem;line-height:1.2}
   .top nav a{padding:12px 0;font-size:1.15rem}
   .top.menu-open{background:var(--ink);color:#fff}
   .hero{height:auto;min-height:100svh;max-height:none;display:flex;flex-direction:column;padding-top:72px}
-  .hero h1{position:static;font-size:22vw;font-stretch:104%;padding-left:var(--gut);margin-left:-.04em}
+  .hero .wall{height:100%}
+  .hero h1{position:relative;left:auto;top:auto;font-size:22vw;font-stretch:104%;padding-left:var(--gut);margin-left:-.04em}
   .boom{right:14px;bottom:14px;padding:12px 14px}
   .stage{position:relative;right:auto;bottom:auto;width:100%;flex:1 0 auto;height:42svh;min-height:290px;margin-top:-9vw}
   .stage img{object-position:center bottom}
