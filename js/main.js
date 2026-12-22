@@ -15,7 +15,7 @@
     developer: {
       img: 'images/cut/developer.webp', scale: 1, x: .72,
       role: 'Full-stack developer',
-      text: 'I build web apps in React and Node.js. ObjectHunt, my multiplayer photo scavenger hunt, has reached more than 100,000 monthly users.',
+      text: 'I build web apps in React and Node.js. ObjectHunt, my multiplayer photo scavenger hunt, has reached 10,000 monthly users.',
       cta: ['See my projects', '#projects']
     },
     creator: {
