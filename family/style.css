@@ -49,6 +49,8 @@ form :focus-visible,#done :focus-visible{outline:4px solid var(--gold)}
 /* tree */
 #tree{background:var(--gold);color:var(--ink)}#tree .w{padding:1.6rem .8rem 2.4rem}
 #tree h2{color:var(--pink);text-align:center}.tip{text-align:center;margin-top:.3rem!important}
+#tree .side{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.2rem}.side button{background:#fff;border-radius:1.2rem;min-height:60px;padding:.5rem .4rem;font-weight:700;font-size:1.25rem;line-height:1.2}.both .side .e{font-size:.78em;font-weight:400}.side [aria-pressed=true]{background:var(--pink);color:#fff}
+.to{display:block;margin:.8rem auto 0;background:#fff}
 .go{background:var(--ink);color:#fff}
 .crumb{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1.2rem 0 .8rem}.crumb button{background:#fff;border-radius:2rem;padding:.3rem .9rem;min-height:44px;font-weight:700;font-size:1rem;line-height:1.15}.crumb [aria-current]{background:var(--pink);color:#fff}.crumb .e{font-size:.8em;font-weight:400}.en .crumb .e{font-size:1em;font-weight:700}
 .stage{position:relative}.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.lines path{fill:none;stroke:var(--pink);stroke-width:7;stroke-linecap:round}.lines.draw path{stroke-dasharray:1 1;animation:draw .7s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}

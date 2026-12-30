@@ -16,17 +16,18 @@ function fail(){$('#msg').innerHTML='पन्ना नहीं खुला�
 try{localStorage.removeItem('fam-key')}catch(e){}
 fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){start(D)}).catch(fail);
 function start(D){
- var link=location.origin+location.pathname,P={},path=['jivan','badri','suwa','lucky'],cur='jivan',timer;
+ var link=location.origin+location.pathname,P={},PT={jivan:['jivan','badri','suwa','lucky'],raghunath:['raghunath','ranjit','ramswaroop','asha','lucky2']},path=PT.jivan,cur='jivan',timer,first=location.hash==='#mother'?'raghunath':'jivan';
  D.people.forEach(function(p){P[p.id]=p;p.k=[]});D.people.forEach(function(p){if(p.par)P[p.par].k.push(p.id)});
- $('#app').innerHTML='<section class="s-pink"><div class="w"><div class="med">'+medallion()+'</div>'+D.hero+'</div></section><section id="tree"><div class="w">'+t('परिवार का पेड़','The family tree','h2')+t('किसी भी नाम को छुएँ','Tap any name to open their family','p','tip')+'<button class="btn go" id="walk">'+'<span class="h">लकी तक का रास्ता देखें</span><span class="e">Follow the line to Lucky</span></button><div id="view" aria-live="polite"></div></div></section>'+D.rest;
+ $('#app').innerHTML='<section class="s-pink"><div class="w"><div class="med">'+medallion()+'</div>'+D.hero+'</div></section><section id="tree"><div class="w">'+t('परिवार का पेड़','The family tree','h2')+t('किसी भी नाम को छुएँ','Tap any name to open their family','p','tip')+'<div class="side" role="group" aria-label="कौन सा पक्ष / Which side"><button data-id="jivan"><span class="h">पिता का पक्ष</span><span class="e">Father’s side</span></button><button data-id="raghunath"><span class="h">माता का पक्ष</span><span class="e">Mother’s side</span></button></div><button class="btn go" id="walk">'+'<span class="h">लकी तक का रास्ता देखें</span><span class="e">Follow the line to Lucky</span></button><div id="view" aria-live="polite"></div></div></section>'+D.rest;
  $$('.s-red .med').forEach(function(m){m.innerHTML=medallion()});
  $('.bar').hidden=false;$('.nav').hidden=false;
  function rel(p){return p.g==='f'?t('पति','husband','p','with'):t('पत्नी','wife','p','with')}
  function render(id,quiet){cur=id;var p=P[id],c=[],q=p,o=p.g==='f'?'m':'f';while(q){c.unshift(q);q=P[q.par]}
+  path=PT[c[0].id];$$('.side button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id===c[0].id)});
   var h='';if(c.length>1)h+='<div class="crumb">'+c.map(function(x){return'<button data-id="'+x.id+'"'+(x.id===id?' aria-current="true"':'')+'><span class="h">'+x.h+'</span><span class="e">'+x.e+'</span></button>'}).join('')+'</div>';else h+='<div style="height:1.2rem"></div>';
-  h+='<div class="stage"><svg class="lines" aria-hidden="true"></svg><div class="focus" tabindex="-1"><div class="pair">'+dot(p.e,p.g)+(p.sh?dot(p.se,o):'')+'</div>'+t(p.h,p.e,'p','nm')+(p.sh?rel(p)+t(p.sh,p.se,'p','sp'):'')+(p.nh?t(p.nh,p.ne,'p','fact'):'')+(p.st?t(p.st[0],p.st[1],'p',p.nh?'st':'fact st'):'')+'<button class="tell" data-tell="'+p.id+'">'+'<span class="h">इनके बारे में बताएँ</span><span class="e">Add what you know</span></button></div>';
+  h+='<div class="stage"><svg class="lines" aria-hidden="true"></svg><div class="focus" tabindex="-1"><div class="pair">'+dot(p.e,p.g)+(p.sh?dot(p.se,o):'')+'</div>'+t(p.h,p.e,'p','nm')+(p.sh?rel(p)+t(p.sh,p.se,'p','sp'):'')+(p.nh?t(p.nh,p.ne,'p','fact'):'')+(p.st?t(p.st[0],p.st[1],'p',p.nh?'st':'fact st'):'')+'<button class="tell" data-tell="'+p.id+'">'+'<span class="h">इनके बारे में बताएँ</span><span class="e">Add what you know</span></button>'+(p.to?'<button class="tell to" data-id="'+p.to+'"><span class="h">'+p.th+'</span><span class="e">'+p.te+'</span></button>':'')+'</div>';
   if(p.k.length){var n=p.k.length;h+=t(n===1?'संतान':n+' बच्चे',n===1?'Child':n+' children','p','kt')+'<ul class="kids'+(n===1?' one':'')+'">'+p.k.map(function(k,i){var x=P[k],m=x.k.length;return'<li><button class="card '+x.g+(path.indexOf(k)>0?' hot':'')+'" style="--i:'+i+'" data-id="'+k+'"><span class="pair">'+dot(x.e,x.g)+(x.sh?dot(x.se,x.g==='f'?'m':'f'):'')+'</span>'+t(x.h,x.e,'span','nm')+(x.sh?t(x.sh,x.se,'span','sp'):'')+(m?'<span class="more">'+t(m===1?'1 संतान':m+' बच्चे',m===1?'1 child':m+' children')+'</span>':'')+'</button></li>'}).join('')+'</ul>';
-   if(id==='jivan')h+=t('बेटियों का सही क्रम पक्का नहीं है।','The daughters’ exact place in the order is not certain.','p','tip st')}
+   if(p.oh)h+=t(p.oh,p.oe,'p','tip st')}
   else if(!p.end)h+='<div class="empty">'+(t('इनके बच्चों के नाम हमें भेजें।','Please send us the names of their children.','p'))+'</div>';
   $('#view').innerHTML=h+'</div>';lines(true);if(!quiet){$('#view').scrollIntoView({behavior:'smooth',block:'start'});$('.focus').focus({preventScroll:true})}}
  function lines(draw){var s=$('.stage'),v=$('.lines');if(!s)return;v.classList.toggle('draw',draw===true);var S=s.getBoundingClientRect(),f=$('.focus').getBoundingClientRect(),C=$$('.card',s),x=S.width/2,y0=f.bottom-S.top-4,d='',last=y0;v.setAttribute('viewBox','0 0 '+S.width+' '+S.height);
@@ -37,7 +38,7 @@ function start(D){
   v.innerHTML=C.length?'<path pathLength="1" d="M'+x+' '+y0+'V'+last+'"/>'+d:''}
  function go(id){if(id===cur){$('#view').scrollIntoView({behavior:'smooth'});return}history.pushState({id:id},'',link);render(id)}
  function stop(){clearInterval(timer);timer=0}
- history.replaceState({id:'jivan'},'',link);render('jivan',true);
+ history.replaceState({id:first},'',link);render(first,true);
  addEventListener('popstate',function(e){stop();if(e.state&&P[e.state.id])render(e.state.id)});
  addEventListener('resize',function(){lines()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lines()});
  document.addEventListener('click',function(e){var b=e.target.closest('[data-id]'),a=e.target.closest('[data-ask]'),n=e.target.closest('[data-go]'),w=e.target.closest('[data-tell]'),l=e.target.closest('[data-lang]');
