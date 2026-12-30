@@ -1,6 +1,5 @@
 (function(){'use strict';
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname)){location.replace('https:'+location.href.slice(5));return}
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function medallion(){var o='',R=150,k=0,c=['#FFB51F','#fff','#FFD978'];
  for(var r=R;r>12;r-=15,k++){var n=Math.max(6,Math.floor(2*Math.PI*r/15)),g='';for(var i=0;i<n;i++){var a=2*Math.PI*(i+.5*(k%2))/n;g+='<circle cx="'+(200+r*Math.cos(a)).toFixed(1)+'" cy="'+(200+r*Math.sin(a)).toFixed(1)+'" r="'+(k%3?4.6:6)+'" fill="'+c[k%3]+'"/>'}o='<g class="r" style="--i:'+(11-k)+'">'+g+'</g>'+o}
@@ -13,13 +12,11 @@ function dot(name,g){var s=7,i;for(i=0;i<name.length;i++)s=(s*31+name.charCodeAt
  return'<span class="dot"><svg viewBox="0 0 64 64" aria-hidden="true">'+o+'<circle cx="32" cy="32" r="3" fill="#fff"/></svg></span>'}
 function t(h,e,tag,c){return'<'+(tag||'span')+(c?' class="'+c+'"':'')+'><span class="h">'+h+'</span><span class="e">'+e+'</span></'+(tag||'span')+'>'}
 $$('.med').forEach(function(m){m.innerHTML=medallion()});
-var key=(location.hash||'').slice(1);if(!/^[A-Za-z0-9]{24}$/.test(key))key=store.get('fam-key')||'';
-function fail(){$('#msg').innerHTML='यह परिवार का निजी पन्ना है।<br>लकी से पूरा लिंक माँगें।<br><br>This is a private family page.<br>Ask Lucky for the full link.'}
-if(!key||!window.crypto||!crypto.subtle)return fail();
-Promise.all([fetch('data.txt',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}),crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)).then(function(d){return crypto.subtle.importKey('raw',d,'AES-GCM',false,['decrypt'])})]).then(function(a){
- var b=Uint8Array.from(atob(a[0].trim()),function(c){return c.charCodeAt(0)});return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},a[1],b.slice(12))}).then(function(d){store.set('fam-key',key);start(JSON.parse(new TextDecoder().decode(d)))}).catch(fail);
+function fail(){$('#msg').innerHTML='पन्ना नहीं खुला। इंटरनेट देखें और फिर कोशिश करें।<br><br>The page did not open. Check your internet and try again.'}
+try{localStorage.removeItem('fam-key')}catch(e){}
+fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){start(D)}).catch(fail);
 function start(D){
- var link=location.origin+location.pathname+'#'+key,P={},path=['jivan','badri','suwa','lucky'],cur='jivan',timer;
+ var link=location.origin+location.pathname,P={},path=['jivan','badri','suwa','lucky'],cur='jivan',timer;
  D.people.forEach(function(p){P[p.id]=p;p.k=[]});D.people.forEach(function(p){if(p.par)P[p.par].k.push(p.id)});
  $('#app').innerHTML='<section class="s-pink"><div class="w"><div class="med">'+medallion()+'</div>'+D.hero+'</div></section><section id="tree"><div class="w">'+t('परिवार का पेड़','The family tree','h2')+t('किसी भी नाम को छुएँ','Tap any name to open their family','p','tip')+'<button class="btn go" id="walk">'+'<span class="h">लकी तक का रास्ता देखें</span><span class="e">Follow the line to Lucky</span></button><div id="view" aria-live="polite"></div></div></section>'+D.rest;
  $$('.s-red .med').forEach(function(m){m.innerHTML=medallion()});
@@ -28,9 +25,9 @@ function start(D){
  function render(id,quiet){cur=id;var p=P[id],c=[],q=p,o=p.g==='f'?'m':'f';while(q){c.unshift(q);q=P[q.par]}
   var h='';if(c.length>1)h+='<div class="crumb">'+c.map(function(x){return'<button data-id="'+x.id+'"'+(x.id===id?' aria-current="true"':'')+'><span class="h">'+x.h+'</span><span class="e">'+x.e+'</span></button>'}).join('')+'</div>';else h+='<div style="height:1.2rem"></div>';
   h+='<div class="stage"><svg class="lines" aria-hidden="true"></svg><div class="focus" tabindex="-1"><div class="pair">'+dot(p.e,p.g)+(p.sh?dot(p.se,o):'')+'</div>'+t(p.h,p.e,'p','nm')+(p.sh?rel(p)+t(p.sh,p.se,'p','sp'):'')+(p.nh?t(p.nh,p.ne,'p','fact'):'')+(p.st?t(p.st[0],p.st[1],'p',p.nh?'st':'fact st'):'')+'<button class="tell" data-tell="'+p.id+'">'+'<span class="h">इनके बारे में बताएँ</span><span class="e">Add what you know</span></button></div>';
-  if(p.k.length){var n=p.k.length;h+=t(n===1?'बच्चे':n+' बच्चे',n===1?'Child':n+' children','p','kt')+'<ul class="kids'+(n===1?' one':'')+'">'+p.k.map(function(k,i){var x=P[k],m=x.k.length;return'<li><button class="card '+x.g+(path.indexOf(k)>0?' hot':'')+'" style="--i:'+i+'" data-id="'+k+'"><span class="pair">'+dot(x.e,x.g)+(x.sh?dot(x.se,x.g==='f'?'m':'f'):'')+'</span>'+t(x.h,x.e,'span','nm')+(x.sh?t(x.sh,x.se,'span','sp'):'')+(m&&!P[x.k[0]].end?'<span class="more">'+t(m+' बच्चे',m+' children')+'</span>':m?'<span class="more">'+t('आगे देखें','see more')+'</span>':'')+'</button></li>'}).join('')+'</ul>';
+  if(p.k.length){var n=p.k.length;h+=t(n===1?'संतान':n+' बच्चे',n===1?'Child':n+' children','p','kt')+'<ul class="kids'+(n===1?' one':'')+'">'+p.k.map(function(k,i){var x=P[k],m=x.k.length;return'<li><button class="card '+x.g+(path.indexOf(k)>0?' hot':'')+'" style="--i:'+i+'" data-id="'+k+'"><span class="pair">'+dot(x.e,x.g)+(x.sh?dot(x.se,x.g==='f'?'m':'f'):'')+'</span>'+t(x.h,x.e,'span','nm')+(x.sh?t(x.sh,x.se,'span','sp'):'')+(m?'<span class="more">'+t(m===1?'1 संतान':m+' बच्चे',m===1?'1 child':m+' children')+'</span>':'')+'</button></li>'}).join('')+'</ul>';
    if(id==='jivan')h+=t('बेटियों का सही क्रम पक्का नहीं है।','The daughters’ exact place in the order is not certain.','p','tip st')}
-  else if(!p.end)h+='<div class="empty">'+(p.hid?t('छोटी पीढ़ी के नाम यहाँ नहीं दिखाए गए हैं।','Names of the younger generation are not shown here.','p'):t('इनके बच्चों के नाम हमें भेजें।','Please send us the names of their children.','p'))+'</div>';
+  else if(!p.end)h+='<div class="empty">'+(t('इनके बच्चों के नाम हमें भेजें।','Please send us the names of their children.','p'))+'</div>';
   $('#view').innerHTML=h+'</div>';lines(true);if(!quiet){$('#view').scrollIntoView({behavior:'smooth',block:'start'});$('.focus').focus({preventScroll:true})}}
  function lines(draw){var s=$('.stage'),v=$('.lines');if(!s)return;v.classList.toggle('draw',draw===true);var S=s.getBoundingClientRect(),f=$('.focus').getBoundingClientRect(),C=$$('.card',s),x=S.width/2,y0=f.bottom-S.top-4,d='',last=y0;v.setAttribute('viewBox','0 0 '+S.width+' '+S.height);
   var B=C.map(function(c){return c.parentNode.getBoundingClientRect()}),single=B.length>1&&Math.abs(B[0].left-B[1].left)<4;
